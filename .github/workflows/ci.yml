@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: mlugg/setup-zig@v2
+      - run: zig fmt --check build.zig build.zig.zon src test
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: mlugg/setup-zig@v2
+      - run: zig build lint -- --max-warnings 0
+
+  test-glibc:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: mlugg/setup-zig@v2
+      - run: sudo apt-get update
+      - run: sudo apt-get install --yes libwayland-client0 libxkbcommon0
+      - run: zig build test -Dtarget=x86_64-linux-gnu
+
+  test-musl:
+    runs-on: ubuntu-latest
+    container: alpine:3
+    steps:
+      - run: apk add --no-cache tar xz wayland-libs-client libxkbcommon
+      - uses: actions/checkout@v7
+      - uses: mlugg/setup-zig@v2
+      - run: zig build test -Dtarget=x86_64-linux-musl
