@@ -1569,8 +1569,7 @@ const PointerMock = struct {
         } else if (request.is(self.cursor_shape_device_id, 1)) {
             self.cursor_shape_sets += 1;
         } else if (request.is(self.pointer_id, 0)) {
-            const hides = request.word(1) == 0;
-            if (hides) self.hidden_cursor_serial = request.word(0);
+            if (request.word(1) == 0) self.hidden_cursor_serial = request.word(0);
         } else if (request.is(self.relative_mgr_id, 1)) {
             self.relative_id = request.word(0);
         } else if (request.is(self.constraints_id, 1)) {

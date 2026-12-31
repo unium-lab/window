@@ -228,7 +228,7 @@ const WindowEntry = struct {
             &title_args,
         );
 
-        var app_id_args: [1]WlArgument = .{.{ .string = config.app_id.ptr }};
+        var app_id_args: [1]WlArgument = .{.{ .string = config.id.ptr }};
         client.marshal(
             xdg_toplevel,
             protocol.xdg_toplevel_set_app_id,

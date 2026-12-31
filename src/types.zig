@@ -141,7 +141,7 @@ pub fn computePixelSize(logical_size: Size, scale: f64) PixelSize {
 
 pub const WindowConfig = struct {
     title: [:0]const u8 = "",
-    app_id: [:0]const u8 = "",
+    id: [:0]const u8 = "",
     width: u32 = 800,
     height: u32 = 600,
 };
